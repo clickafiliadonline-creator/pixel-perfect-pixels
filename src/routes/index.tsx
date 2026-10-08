@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import hero from "@/assets/hero.jpg";
 
-const PRIMARY = "https://commas.com/checkout/LDqKrRvw2wEDP8TTE?affiliate_code=clickafiliadonline18618";
-const SECONDARY = "https://commas.com/checkout/nX3E7P6UWajez8u?affiliate_code=clickafiliadonline18618";
+const VIP_CHECKOUT = "https://commas.com/checkout/LDqKrRvw2wEDP8TTE?affiliate_code=clickafiliadonline18618";
+const GA_CHECKOUT = "https://commas.com/checkout/nX3E7P6UWajez8u?affiliate_code=clickafiliadonline18618";
+const OFFICIAL = "https://epicmarketingsummit.com/#tickets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,10 +20,15 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const Cta = ({ href = PRIMARY, children = "Secure Your Ticket Now" }: { href?: string; children?: string }) => (
-  <a href={href} target="_blank" rel="noopener sponsored" className="btn-gold text-lg">
-    {children} →
-  </a>
+const CtaPair = () => (
+  <div className="flex flex-col items-center gap-4">
+    <a href={VIP_CHECKOUT} target="_blank" rel="noopener sponsored" className="btn-gold text-lg">
+      Get VIP Access — $797 →
+    </a>
+    <a href={GA_CHECKOUT} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">
+      Prefer General Admission? $477 →
+    </a>
+  </div>
 );
 
 const Section = ({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) => (
@@ -44,6 +51,37 @@ const SPEAKERS: [string, string, string][] = [
   ["Aleric Heck", "Founder, AdOutreach", "YouTube ads plus AI funnels: $200M+ generated, a client machine you can predict."],
 ];
 
+function Footer() {
+  const [cookiesOpen, setCookiesOpen] = useState(false);
+  return (
+    <footer className="border-t px-6 py-10 text-center text-xs text-muted-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+        <button onClick={() => setCookiesOpen(true)} className="text-primary underline underline-offset-4">
+          Cookie Settings
+        </button>
+        <a href="https://epicmarketingsummit.com/terms" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">
+          Terms & Conditions
+        </a>
+        <a href="https://epicmarketingsummit.com/privacy" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">
+          Privacy Policy
+        </a>
+      </div>
+      {cookiesOpen && (
+        <div className="mx-auto mb-6 max-w-md rounded-2xl border bg-card p-6 text-left text-sm">
+          <h3 className="font-display text-lg text-foreground">Cookie Settings</h3>
+          <p className="mt-2 text-muted-foreground">
+            This page uses only essential cookies required for it to function. We do not set advertising or tracking cookies. Outbound links to the official event site and checkout may set their own cookies under their own policies.
+          </p>
+          <button onClick={() => setCookiesOpen(false)} className="btn-gold mt-4 !px-6 !py-2 text-sm">
+            Got it
+          </button>
+        </div>
+      )}
+      This is an independent affiliate page. We may earn a commission if you purchase through our links, at no extra cost to you. Results vary and are not guaranteed.
+    </footer>
+  );
+}
+
 function Index() {
   return (
     <main className="font-sans">
@@ -60,7 +98,7 @@ function Index() {
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Two days in Miami. AI marketing, funnels with insane ROI, one-to-many selling, vibe coding your own AI app and 7-figure networking. Year one sold out.
           </p>
-          <div className="mt-10"><Cta /></div>
+          <div className="mt-10"><CtaPair /></div>
           <p className="mt-4 text-sm text-muted-foreground">
             General Admission $477 · VIP $797 — Halloween sale ends Oct 31, prices rise to $997 / $1,497 on November 1.
           </p>
@@ -93,10 +131,11 @@ function Index() {
             </div>
           ))}
         </div>
+        <div className="mt-10"><CtaPair /></div>
       </Section>
 
       <section className="mx-auto max-w-5xl px-6 py-20">
-        <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary underline-offset-4 hover:underline">
+        <a href={OFFICIAL} target="_blank" rel="noopener sponsored" className="inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary underline-offset-4 hover:underline">
           Meet the speakers
         </a>
         <h2 className="mt-3 font-display text-3xl md:text-5xl">Learn from the leading minds in AI, marketing, and scaling</h2>
@@ -114,25 +153,42 @@ function Index() {
         </div>
         <p className="mt-6 text-sm text-muted-foreground">+ more surprise guests announced before the event.</p>
         <p className="mt-6">
-          <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">Browse all the speakers' pages →</a>
+          <a href={OFFICIAL} target="_blank" rel="noopener" className="text-primary underline underline-offset-4">Browse all the speakers' pages →</a>
         </p>
       </section>
 
       <Section eyebrow="How it works" title="Four simple steps">
         <ol className="grid gap-6 md:grid-cols-4">
-          {[
-            "Click any button or step on this page to reach the official secure checkout",
-            "Choose General Admission ($477) or VIP ($797) at Halloween sale pricing",
-            "Get your ticket and mark January 19–20 in Miami on your calendar",
-            "Walk out with your sales system, funnel and AI app built",
-          ].map((t, i) => (
-            <li key={t} className="h-full">
-              <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
-                <span className="font-display text-4xl text-primary">0{i + 1}</span>
-                <p className="mt-3">{t}</p>
+          <li className="h-full">
+            <a href={VIP_CHECKOUT} target="_blank" rel="noopener sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
+              <span className="font-display text-4xl text-primary">01</span>
+              <p className="mt-3">Click any button or step on this page to reach the official secure checkout</p>
+            </a>
+          </li>
+          <li className="h-full rounded-2xl border bg-card p-6">
+            <span className="font-display text-4xl text-primary">02</span>
+            <p className="mt-3">Choose your ticket:</p>
+            <div className="mt-3 flex flex-col gap-2">
+              <a href={GA_CHECKOUT} target="_blank" rel="noopener sponsored" className="rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                General Admission — $477
               </a>
-            </li>
-          ))}
+              <a href={VIP_CHECKOUT} target="_blank" rel="noopener sponsored" className="rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                VIP — $797
+              </a>
+            </div>
+          </li>
+          <li className="h-full">
+            <a href={VIP_CHECKOUT} target="_blank" rel="noopener sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
+              <span className="font-display text-4xl text-primary">03</span>
+              <p className="mt-3">Get your ticket and mark January 19–20 in Miami on your calendar</p>
+            </a>
+          </li>
+          <li className="h-full">
+            <a href={VIP_CHECKOUT} target="_blank" rel="noopener sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
+              <span className="font-display text-4xl text-primary">04</span>
+              <p className="mt-3">Walk out with your sales system, funnel and AI app built</p>
+            </a>
+          </li>
         </ol>
       </Section>
 
@@ -165,20 +221,16 @@ function Index() {
             </details>
           ))}
         </div>
+        <div className="mt-10"><CtaPair /></div>
       </Section>
 
       <section className="mx-auto max-w-3xl px-6 py-24 text-center">
         <h2 className="font-display text-4xl md:text-5xl">Year one sold out. Your seat is one click away.</h2>
         <p className="mt-4 text-lg text-muted-foreground">Choose the option that fits you best.</p>
-        <div className="mt-10 flex flex-col items-center gap-4">
-          <Cta>Get VIP Access — $797</Cta>
-          <a href={SECONDARY} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">Prefer General Admission? $477 →</a>
-        </div>
+        <div className="mt-10"><CtaPair /></div>
       </section>
 
-      <footer className="border-t px-6 py-10 text-center text-xs text-muted-foreground">
-        This is an independent affiliate page. We may earn a commission if you purchase through our links, at no extra cost to you. Results vary and are not guaranteed.
-      </footer>
+      <Footer />
     </main>
   );
 }
