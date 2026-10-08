@@ -7,10 +7,10 @@ const SECONDARY = "https://commas.com/checkout/nX3E7P6UWajez8u?affiliate_code=cl
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Build Your Online Business the Right Way | Commas" },
-      { name: "description", content: "A structured, step-by-step path to building a real online business — without the guesswork." },
-      { property: "og:title", content: "Build Your Online Business the Right Way" },
-      { property: "og:description", content: "A structured, step-by-step path to building a real online business." },
+      { title: "EPIC Marketing Summit 2027 Review | Jan 19-20, Miami" },
+      { name: "description", content: "Independent review of EPIC Marketing Summit 2027 — two days of AI marketing, high-ROI funnels and vibe coding at The LAB Miami, January 19-20, 2027." },
+      { property: "og:title", content: "EPIC Marketing Summit 2027 — Jan 19-20, Miami" },
+      { property: "og:description", content: "AI marketing, funnels with insane ROI, one-to-many selling and 7-figure networking. Independent review and tickets." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const Cta = ({ href = PRIMARY, children = "Get Instant Access" }: { href?: string; children?: string }) => (
+const Cta = ({ href = PRIMARY, children = "Secure Your Ticket Now" }: { href?: string; children?: string }) => (
   <a href={href} target="_blank" rel="noopener sponsored" className="btn-gold text-lg">
     {children} →
   </a>
@@ -32,37 +32,60 @@ const Section = ({ eyebrow, title, children }: { eyebrow: string; title: string;
   </section>
 );
 
+const SPEAKERS: [string, string, string][] = [
+  ["Stefan Ciancio", "Host / Keynote — Co-founder, WebinarKit", "Builds a high-converting AI webinar live on stage. $5M+ generated with webinars and AI funnels."],
+  ["Zach Schleien", "Co-host — Founder, Press Pitch", "How founders land top-tier media and PR with AI — authority that makes every offer convert better."],
+  ["Alicia Lyttle", "AI Strategist & TEDx Speaker", "Exactly where AI creates leverage in your business, and where it just wastes your time."],
+  ["Travis Stephenson", "Marketing Systems Operator", "The ascension system behind $200K cash-collected webinar events, running on autopilot."],
+  ["Kristine Mirelle", "Founder, Laugh My Ads Off", "AI-powered, pattern-breaking ads that get watched instead of skipped."],
+  ["Austin Armstrong", "Keynote — CEO, Syllaby", "Massive organic traffic with AI content, turned into fast sales."],
+  ["Kaci Brown", "Founder, VibecodHER", "Build and launch your own AI tool live in the room — plain English in, working software out."],
+  ["Jonathan Montoya", "Founder, Freedom Breakthrough", "Affiliate and low-ticket funnel systems that scale without a big team."],
+  ["Aleric Heck", "Founder, AdOutreach", "YouTube ads plus AI funnels: $200M+ generated, a client machine you can predict."],
+];
+
 function Index() {
   return (
     <main className="font-sans">
       <header className="relative overflow-hidden">
         <img src={hero} alt="" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
-        <div className="relative mx-auto max-w-4xl px-6 py-28 text-center md:py-40">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Independent review & recommendation</p>
-          <h1 className="mt-6 font-display text-4xl leading-tight md:text-7xl">
-            Stop guessing. Start building an online business with a clear plan.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            A structured program that walks you through the skills, systems and mindset to turn your time online into real, sustainable income.
+        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-36">
+          <h1 className="font-display text-4xl leading-tight md:text-6xl">EPIC Marketing Summit 2027</h1>
+          <p className="mt-4 text-lg font-semibold text-primary md:text-xl">January 19–20, 2027 · The LAB Miami, Wynwood</p>
+          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Independent review &amp; recommendation</p>
+          <p className="mx-auto mt-6 max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
+            Finally scale your business at the #1 Marketing &amp; AI Event of 2027.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Two days in Miami. AI marketing, funnels with insane ROI, one-to-many selling, vibe coding your own AI app and 7-figure networking. Year one sold out.
           </p>
           <div className="mt-10"><Cta /></div>
-          <p className="mt-4 text-sm text-muted-foreground">Secure checkout on the official platform</p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            General Admission $477 · VIP $797 — Halloween sale ends Oct 31, prices rise to $997 / $1,497 on November 1.
+          </p>
         </div>
       </header>
 
-      <Section eyebrow="Sound familiar?" title="You know there's an opportunity. You just don't know where to start.">
+      <Section eyebrow="Sound familiar?" title="Running an online business in 2027 is harder than ever.">
         <div className="grid gap-4 md:grid-cols-2">
-          {["Endless free videos that contradict each other", "Starting projects and abandoning them weeks later", "No clear roadmap from zero to first client", "Wanting more freedom but feeling stuck in a 9–5"].map((t) => (
+          {["Ad costs keep climbing and old tactics stop working", "Spending months (and thousands) on funnels that don't convert", "Leaving events with a notebook full of ideas but no system", "Watching AI-savvy competitors scale faster, cheaper and smarter"].map((t) => (
             <div key={t} className="rounded-2xl border bg-card p-6 text-muted-foreground">✕ &nbsp;{t}</div>
           ))}
         </div>
-        <p className="mt-8 max-w-3xl text-lg">What you really want is simple: a proven direction, focused action, and the confidence that your effort is going somewhere.</p>
+        <p className="mt-8 max-w-3xl text-lg">EPIC Marketing Summit is the event built to fix exactly that: live building sessions where you leave with finished assets, not theory — the system battle-tested across 20,000+ businesses.</p>
       </Section>
 
-      <Section eyebrow="What you get" title="Structure that replaces confusion">
+      <Section eyebrow="What you walk away with" title="Most events give you ideas. This one gives you assets.">
         <div className="grid gap-6 md:grid-cols-3">
-          {[["Step-by-step roadmap", "Know exactly what to work on next, in the right order."], ["Practical skills", "Learn the business skills that actually move the needle."], ["Community & support", "Learn alongside others on the same path."]].map(([h, p]) => (
+          {[
+            ["Your AI-powered sales system, built", "Not sketched on a napkin. Built — the system running the selling for you."],
+            ["Your funnel, mapped end to end", "Offer, front-end math, ascension path and follow-up: the whole machine on one page."],
+            ["Your own AI app, vibe coded", "A real, working AI app built live in the room by describing it in plain English."],
+            ["Proven traffic & conversion playbooks", "YouTube ads, AI content, PR and paid social from operators running them at scale."],
+            ["One-to-many selling", "A system that sells around the clock, so you never grind 1:1 calls again."],
+            ["A 90-day plan & lifelong connections", "Exactly what to do when you land home, plus partners who keep you accountable."],
+          ].map(([h, p]) => (
             <div key={h} className="rounded-2xl border bg-card p-8">
               <div className="mb-4 h-1 w-10 rounded bg-primary" />
               <h3 className="font-display text-2xl">{h}</h3>
@@ -72,12 +95,42 @@ function Index() {
         </div>
       </Section>
 
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary underline-offset-4 hover:underline">
+          Meet the speakers
+        </a>
+        <h2 className="mt-3 font-display text-3xl md:text-5xl">Learn from the leading minds in AI, marketing, and scaling</h2>
+        <p className="mt-6 max-w-3xl text-lg">
+          These people aren't just theorists. They're professionals who actively generate results using the same systems they'll be sharing with you in Miami.
+        </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {SPEAKERS.map(([name, role, blurb]) => (
+            <div key={name} className="rounded-2xl border bg-card p-6">
+              <h3 className="font-display text-xl">{name}</h3>
+              <p className="mt-1 text-sm font-semibold text-primary">{role}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{blurb}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">+ more surprise guests announced before the event.</p>
+        <p className="mt-6">
+          <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">Browse all the speakers' pages →</a>
+        </p>
+      </section>
+
       <Section eyebrow="How it works" title="Four simple steps">
         <ol className="grid gap-6 md:grid-cols-4">
-          {["Click the button and enroll on the official checkout", "Get immediate access to the program", "Follow the lessons at your own pace", "Apply what you learn and build momentum"].map((t, i) => (
-            <li key={t} className="rounded-2xl border bg-card p-6">
-              <span className="font-display text-4xl text-primary">0{i + 1}</span>
-              <p className="mt-3">{t}</p>
+          {[
+            "Click any button or step on this page to reach the official secure checkout",
+            "Choose General Admission ($477) or VIP ($797) at Halloween sale pricing",
+            "Get your ticket and mark January 19–20 in Miami on your calendar",
+            "Walk out with your sales system, funnel and AI app built",
+          ].map((t, i) => (
+            <li key={t} className="h-full">
+              <a href={PRIMARY} target="_blank" rel="noopener sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
+                <span className="font-display text-4xl text-primary">0{i + 1}</span>
+                <p className="mt-3">{t}</p>
+              </a>
             </li>
           ))}
         </ol>
@@ -86,8 +139,8 @@ function Index() {
       <Section eyebrow="Is it right for you?" title="Who this is for">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border bg-card p-8">
-            <h3 className="font-display text-2xl text-primary">For you if…</h3>
-            <ul className="mt-4 space-y-3">{["You're ready to commit time and effort", "You want structure instead of scattered tips", "You're a beginner or stuck early-stage"].map((t) => <li key={t}>✓ {t}</li>)}</ul>
+            <h3 className="font-display text-2xl text-primary">Built for…</h3>
+            <ul className="mt-4 space-y-3">{["Coaches & consultants ready to escape 1:1 sales calls", "Course creators who want an evergreen funnel", "SaaS founders & agency owners who need consistent clients", "Creators ready to monetize the audience they already built"].map((t) => <li key={t}>✓ {t}</li>)}</ul>
           </div>
           <div className="rounded-2xl border bg-muted p-8">
             <h3 className="font-display text-2xl">Not for you if…</h3>
@@ -98,7 +151,14 @@ function Index() {
 
       <Section eyebrow="Questions" title="Common concerns, answered">
         <div className="space-y-4">
-          {[["I have no experience. Can I still do this?", "Yes — the program is built to take you from the fundamentals upward."], ["I don't have much time.", "Lessons are self-paced, so you can progress around your schedule."], ["Will I get guaranteed results?", "No honest program can promise that. Results depend on your effort and consistency."], ["Is checkout secure?", "Yes. Payment is handled on the official platform's secure checkout."]].map(([q, a]) => (
+          {[
+            ["What exactly is EPIC Marketing Summit 2027?", "A two-day, in-person event on January 19–20, 2027 at The LAB Miami, 400 NW 26th St, Miami, FL 33127. It covers using AI to build and scale your business, AI marketing, vibe coding your own AI apps, one-to-many selling, webinar and low-ticket funnels, and founder-level networking."],
+            ["How much do tickets cost?", "During the Halloween sale: General Admission is $477 and VIP is $797, ending October 31, 2026 at 11:59pm Eastern. Prices rise to $997 and $1,497 on November 1. Both tiers are purchased through the official secure checkout pages linked from this page."],
+            ["What does the VIP ticket include?", "Everything in General Admission plus two exclusive nights: the VIP speaker dinner on night one, and The Entrepreneur Yacht experience on night two — included FREE with VIP ($397 value) aboard the Opus, a 110-foot luxury yacht cruising Biscayne Bay."],
+            ["Do I need technical skills for the vibe coding sessions?", "No. Vibe coding means building software by describing what you want in plain English while AI writes the code. Every experience level is welcome — bring a laptop and you'll leave with a working app."],
+            ["Is checkout secure?", "Yes. Payment is handled on the official platform's secure checkout."],
+            ["Will I get guaranteed results?", "No honest program can promise that. Results depend on your effort and consistency."],
+          ].map(([q, a]) => (
             <details key={q} className="rounded-2xl border bg-card p-6">
               <summary className="cursor-pointer font-semibold">{q}</summary>
               <p className="mt-3 text-muted-foreground">{a}</p>
@@ -108,11 +168,11 @@ function Index() {
       </Section>
 
       <section className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h2 className="font-display text-4xl md:text-5xl">Your next step is one click away.</h2>
+        <h2 className="font-display text-4xl md:text-5xl">Year one sold out. Your seat is one click away.</h2>
         <p className="mt-4 text-lg text-muted-foreground">Choose the option that fits you best.</p>
         <div className="mt-10 flex flex-col items-center gap-4">
-          <Cta />
-          <a href={SECONDARY} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">Or see the alternative option</a>
+          <Cta>Get VIP Access — $797</Cta>
+          <a href={SECONDARY} target="_blank" rel="noopener sponsored" className="text-primary underline underline-offset-4">Prefer General Admission? $477 →</a>
         </div>
       </section>
 
