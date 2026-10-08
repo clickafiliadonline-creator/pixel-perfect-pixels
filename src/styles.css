@@ -142,3 +142,29 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --background: oklch(0.17 0.025 160);
+  --foreground: oklch(0.96 0.015 85);
+  --card: oklch(0.21 0.03 160);
+  --card-foreground: oklch(0.96 0.015 85);
+  --primary: oklch(0.8 0.13 80);
+  --primary-foreground: oklch(0.18 0.03 160);
+  --muted: oklch(0.24 0.03 160);
+  --muted-foreground: oklch(0.75 0.03 100);
+  --accent: oklch(0.8 0.13 80);
+  --border: oklch(0.96 0.015 85 / 12%);
+}
+@theme inline {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Manrope", sans-serif;
+}
+@utility btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 1rem 2rem; border-radius: 999px; font-weight: 700;
+  background: linear-gradient(135deg, oklch(0.86 0.12 85), oklch(0.72 0.14 70));
+  color: var(--primary-foreground);
+  box-shadow: 0 10px 40px -10px oklch(0.8 0.13 80 / 60%);
+  transition: transform .2s;
+  &:hover { transform: translateY(-2px); }
+}
