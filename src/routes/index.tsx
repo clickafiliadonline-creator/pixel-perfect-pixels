@@ -15,6 +15,21 @@ const EXTRA_TICKETS: [string, string][] = [
   ["2 Yacht Tickets (Bring a Partner) — $647", YACHT_DUO_CHECKOUT],
 ];
 
+/* ------------------------------------------------------------------ */
+/* FOTO DO IATE (fundo da última dobra)                                */
+/* Coloque UMA imagem (ou mais) em  src/assets/yacht/                  */
+/* ex.: src/assets/yacht/yacht-1.jpg  (jpg, jpeg, png ou webp)         */
+/* A primeira em ordem alfabética é usada. Se a pasta estiver vazia,   */
+/* o build NÃO quebra: usa a imagem do hero como fallback.             */
+/* ------------------------------------------------------------------ */
+const yachtImgs = import.meta.glob("../assets/yacht/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const yachtBg: string = Object.keys(yachtImgs).sort().map((k) => yachtImgs[k])[0] ?? hero;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -65,6 +80,9 @@ const SPEAKERS: [string, string, string][] = [
   ["Aleric Heck", "Founder, AdOutreach", "YouTube ads plus AI funnels: $200M+ generated, a client machine you can predict."],
 ];
 
+const PILL =
+  "rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground";
+
 function Footer() {
   const [cookiesOpen, setCookiesOpen] = useState(false);
   return (
@@ -103,6 +121,15 @@ function Index() {
         <img src={hero} alt="" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
         <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-36">
+          <div className="mx-auto mb-8 flex flex-col items-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary bg-primary/10 px-5 py-2 text-sm font-semibold uppercase tracking-[0.15em] text-primary">
+              <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
+              Promoção válida até 31/12 · Year-End Offer
+            </div>
+            <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="text-primary underline underline-offset-4">
+              Browse all the speakers' pages →
+            </a>
+          </div>
           <h1 className="font-display text-4xl leading-tight md:text-6xl">EPIC Marketing Summit 2027</h1>
           <p className="mt-4 text-lg font-semibold text-primary md:text-xl">January 19–20, 2027 · The LAB Miami, Wynwood</p>
           <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Independent review &amp; recommendation</p>
@@ -173,40 +200,44 @@ function Index() {
 
       <Section eyebrow="How it works" title="Four simple steps">
         <ol className="grid gap-6 md:grid-cols-4">
-          <li className="h-full">
-            <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
-              <span className="font-display text-4xl text-primary">01</span>
-              <p className="mt-3">Click any button or step on this page to reach the official secure checkout</p>
-            </a>
-          </li>
-          <li className="h-full rounded-2xl border bg-card p-6">
-            <span className="font-display text-4xl text-primary">02</span>
-            <p className="mt-3">Choose your ticket:</p>
-            <div className="mt-3 flex flex-col gap-2">
-              <a href={GA_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+          <li className="flex h-full flex-col rounded-2xl border bg-card p-6">
+            <span className="font-display text-4xl text-primary">01</span>
+            <p className="mt-3">Click any button or step on this page to reach the official secure checkout</p>
+            <div className="mt-auto flex flex-col gap-2 pt-4">
+              <a href={GA_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className={PILL}>
                 General Admission — $467
               </a>
-              <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-                VIP — $857
-              </a>
-              {EXTRA_TICKETS.map(([label, url]) => (
-                <a key={url} href={url} target="_blank" rel="noopener noreferrer sponsored" className="rounded-full border border-primary px-4 py-2 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-                  {label}
-                </a>
-              ))}
             </div>
           </li>
-          <li className="h-full">
-            <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
-              <span className="font-display text-4xl text-primary">03</span>
-              <p className="mt-3">Get your ticket and mark January 19–20 in Miami on your calendar</p>
-            </a>
+          <li className="flex h-full flex-col rounded-2xl border bg-card p-6">
+            <span className="font-display text-4xl text-primary">02</span>
+            <p className="mt-3">Choose your ticket:</p>
+            <div className="mt-auto flex flex-col gap-2 pt-4">
+              <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className={PILL}>
+                VIP — $857
+              </a>
+              <a href={VIP_DUO_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className={PILL}>
+                2 VIP Tickets (Bring a Partner) — $1,497
+              </a>
+            </div>
           </li>
-          <li className="h-full">
-            <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="block h-full rounded-2xl border bg-card p-6 transition-colors hover:border-primary">
-              <span className="font-display text-4xl text-primary">04</span>
-              <p className="mt-3">Walk out with your sales system, funnel and AI app built</p>
-            </a>
+          <li className="flex h-full flex-col rounded-2xl border bg-card p-6">
+            <span className="font-display text-4xl text-primary">03</span>
+            <p className="mt-3">Get your ticket and mark January 19–20 in Miami on your calendar</p>
+            <div className="mt-auto flex flex-col gap-2 pt-4">
+              <a href={YACHT_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className={PILL}>
+                The Entrepreneur Yacht Ticket — $427
+              </a>
+            </div>
+          </li>
+          <li className="flex h-full flex-col rounded-2xl border bg-card p-6">
+            <span className="font-display text-4xl text-primary">04</span>
+            <p className="mt-3">Walk out with your sales system, funnel and AI app built</p>
+            <div className="mt-auto flex flex-col gap-2 pt-4">
+              <a href={YACHT_DUO_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className={PILL}>
+                2 Yacht Tickets (Bring a Partner) — $647
+              </a>
+            </div>
           </li>
         </ol>
       </Section>
@@ -243,10 +274,19 @@ function Index() {
         <div className="mt-10"><CtaPair /></div>
       </Section>
 
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h2 className="font-display text-4xl md:text-5xl">Year one sold out. Your seat is one click away.</h2>
-        <p className="mt-4 text-lg text-muted-foreground">Choose the option that fits you best.</p>
-        <div className="mt-10"><CtaPair /></div>
+      <section className="relative overflow-hidden">
+        <img src={yachtBg} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85" />
+        <div className="relative mx-auto max-w-3xl px-6 py-24 text-center text-white md:py-32">
+          <h2 className="font-display text-4xl md:text-5xl">Year one sold out. Your seat is one click away.</h2>
+          <p className="mt-4 text-lg text-white/80">Choose the option that fits you best.</p>
+          <div className="mt-10"><CtaPair /></div>
+          <p className="mt-8">
+            <a href={VIP_CHECKOUT} target="_blank" rel="noopener noreferrer sponsored" className="text-primary underline underline-offset-4">
+              Browse all the speakers' pages →
+            </a>
+          </p>
+        </div>
       </section>
 
       <Footer />
